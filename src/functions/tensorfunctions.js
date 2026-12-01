@@ -132,13 +132,13 @@ function opxd(oper,ARR1,ARR2) {
 
 function shape(ARR1) {
 
-  let shapeARR = [];
+	let shapeARR = [];
 	testv = ARR1;
 	for (let ga = 0; testv[0] !== undefined; ga++) {
 		shapeARR[ga] = testv.length;
-    testv = testv[0];
+		testv = testv[0];
 	}
-  return shapeARR;
+	return shapeARR;
 
 }
 
