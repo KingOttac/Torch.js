@@ -92,13 +92,7 @@ function dimen(assign,arr,parr,val) {
 }//different dimensional arrays- assign: bool- t:assign or f:return
 
 function opxd(oper,ARR1,ARR2) {
-	
-	let shapeARR = shape(ARR1);
-	if (shapeARR.join(",") != shape(ARR2).join(",")) {
-		print("misaligned opxd shapes");
-		exit()
-	}
-	
+
 	function opfunc(val1,val2) {
 		if (oper == "add") {
 			return val1+val2;
@@ -113,21 +107,29 @@ function opxd(oper,ARR1,ARR2) {
 			return val1/val2;
 		}
 	}
-	
-	function opxdloop(arr1,arr2,parr) {
-		if (parr.length > 0) {
-			for (let a = 0; a < parr[0]; a++) {
-				arr1[a] = opxdloop(arr1[a],arr2[a],parr.slice(1,parr.length));
+
+	function opxdloop(arr1,arr2) {
+	    if (Array.isArray(arr1) && Array.isArray(arr2)) {
+			if (arr1.length != arr2.length) {
+			    print("misaligned opxd shapes",ARR1,ARR2);
+                exit()
 			}
-			return arr1;
-		}
-		else {
-			return opfunc(arr1,arr2);
-		}
+            return arr1.map((input,index) => {
+
+                return opxdloop(input,arr2[index]);
+            })
+        }
+        else if (!Array.isArray(arr1) && !Array.isArray(arr2)) {
+            return opfunc(arr1,arr2);
+        }
+        else {
+            print("misaligned opxd shapes",ARR1,ARR2);
+            exit()
+        }
 	}
-	
-	return opxdloop(ARR1,ARR2,shapeARR);
-	
+
+	return opxdloop(CA(ARR1),CA(ARR2));
+
 }//adds two same size arrays
 
 function shape(ARR1) {
