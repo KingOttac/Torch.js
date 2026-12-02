@@ -134,7 +134,7 @@ function shape(ARR1) {
 
 	let shapeARR = [];
 	testv = ARR1;
-	for (let ga = 0; testv[0] !== undefined; ga++) {
+	for (let ga = 0; Array.isArray(testv); ga++) {
 		shapeARR[ga] = testv.length;
 		testv = testv[0];
 	}
