@@ -119,3 +119,35 @@ function contains(ARR,val) {
 	return inarr[1];
 	
 }
+
+function RMSnorm(ARR) {
+
+    let rms = 0;
+    for (let a = 0; a < ARR.length; a++) {
+        rms += pow(ARR[a],2);
+    }
+    rms = Math.sqrt(rms/ARR.length);
+
+    let ra = [];
+    for (let a = 0; a < ARR.length; a++) {
+        ra[a] = ARR[a]/rms;
+    }
+
+    return ra
+
+}
+
+function dotprod(ARR1,ARR2) {
+
+    if (ARR1.length != ARR2.length) {
+		print("ERROR:\ninfo:\nARR1:",ARR1,"ARR2:",ARR2)
+		exit()
+	}
+	let dotsum = 0;
+	for (let g = 0; g < ARR1.length; g++) {
+	    dotsum += ARR1[g]*ARR2[g];
+	}
+	return dotsum;
+
+}
+
