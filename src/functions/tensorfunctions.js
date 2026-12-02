@@ -183,6 +183,6 @@ function concatenate(ARR,dims) {
 
 function CA(ARR) {
 
-	return JSON.parse(JSON.stringify(ARR));;
+	return structuredClone(ARR);
 	
 }//prevents awful javascript auto-pointers (copy array)
