@@ -188,3 +188,16 @@ function CA(ARR) {
 	return structuredClone(ARR);
 	
 }//prevents awful javascript auto-pointers (copy array)
+
+function zeroed(ARR) {
+
+    if (Array.isArray(ARR)) {
+        return ARR.map(input => {
+            return zeroed(input);
+        })
+    }
+    else {
+        return 0;
+    }
+
+}
