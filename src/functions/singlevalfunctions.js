@@ -67,11 +67,15 @@ function untoken(Q) {
 	
 }
 
-function positioners(x) {
-	
-	let sx = learningset/1.57079633;
-	return sin(x/sx);
-	
+function positioners(x,i) {
+
+	if (i % 2 == 0) {
+	    return sin(x/(pow(10000,2*floor(i/2)/encodesize)))
+	}
+	else {
+	    return cos(x/(pow(10000,2*floor(i/2)/encodesize)))
+	}
+
 }
 
 function timeout(ms) {
