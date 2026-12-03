@@ -126,6 +126,7 @@ function RMSnorm(ARR) {
     for (let a = 0; a < ARR.length; a++) {
         rms += pow(ARR[a],2);
     }
+	rms += 0.00001;//epsilon
     rms = Math.sqrt(rms/ARR.length);
 
     let ra = [];
