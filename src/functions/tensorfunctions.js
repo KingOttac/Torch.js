@@ -201,3 +201,17 @@ function zeroed(ARR) {
     }
 
 }
+
+function fillval(ARR,val) {
+
+    if (Array.isArray(ARR)) {
+        return ARR.map(input => {
+            return zeroed(input);
+        })
+    }
+    else {
+        return val;
+    }
+
+}
+
